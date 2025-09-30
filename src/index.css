@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Interactive Digital Portfolio Design System
+Modern dark theme with gradient accents and smooth animations
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark Portfolio Theme */
+    --background: 220 27% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Vibrant gradient primary */
+    --primary: 260 100% 65%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 280 100% 75%;
+
+    /* Subtle secondary */
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Accent gradient colors */
+    --accent: 240 100% 70%;
+    --accent-foreground: 210 40% 98%;
+    --accent-secondary: 200 100% 65%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 260 100% 65%;
+
+    --radius: 1rem;
+
+    /* Portfolio specific gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-secondary)));
+    --gradient-bg: linear-gradient(180deg, hsl(var(--background)), hsl(220 20% 12%));
+    --gradient-card: linear-gradient(145deg, hsl(220 20% 12%), hsl(220 15% 15%));
+    
+    /* Shadows and glows */
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.3);
+    --shadow-card: 0 20px 40px hsl(220 50% 3% / 0.8);
+    --shadow-elegant: 0 10px 30px hsl(220 50% 3% / 0.5);
+
+    /* Animation variables */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Light theme override (maintaining dark as default) */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --primary: 260 100% 50%;
+    --secondary: 210 40% 96%;
+    --border: 214.3 31.8% 91.4%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    background: var(--gradient-bg);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Glow button variant */
+  .btn-glow {
+    @apply relative overflow-hidden rounded-full px-8 py-4 font-semibold transition-all duration-300;
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-glow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 60px hsl(var(--primary) / 0.5);
+  }
+
+  /* Animated text gradient */
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Portfolio card */
+  .portfolio-card {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(var(--border));
+    transition: var(--transition-smooth);
+  }
+
+  .portfolio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-elegant), var(--shadow-glow);
+  }
+
+  /* Skill badge */
+  .skill-badge {
+    @apply rounded-full px-4 py-2 text-sm font-medium;
+    background: linear-gradient(135deg, hsl(var(--accent) / 0.2), hsl(var(--primary) / 0.2));
+    border: 1px solid hsl(var(--accent) / 0.3);
+    transition: var(--transition-bounce);
+  }
+
+  .skill-badge:hover {
+    background: linear-gradient(135deg, hsl(var(--accent) / 0.3), hsl(var(--primary) / 0.3));
+    transform: scale(1.05);
+  }
+
+  /* Animated underline */
+  .animated-link {
+    @apply relative inline-block;
+  }
+
+  .animated-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-0.5 w-full origin-bottom-right bg-gradient-to-r from-primary to-accent;
+    transform: scaleX(0);
+    transition: transform 0.3s ease-out;
+  }
+
+  .animated-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom-left;
+  }
+}
